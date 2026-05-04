@@ -14,7 +14,7 @@ get_bridge_name () {
 
 check_bridge() {
   local bridge_name=get_bridge_name $1
-  result=`ip link show dev $bridge_name && echo 1 || echo 0` # !ai fix this
+  result=$(ip link show dev "$bridge_name" >/dev/null 2>&1 && echo 1 || echo 0)
   echo $result
   return $result
 }
