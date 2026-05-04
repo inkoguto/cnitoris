@@ -21,7 +21,7 @@ check_bridge() {
 
 
 create_bridge () {
-  if `check_bridge $1`; then #ai fix this
+  if [ "$(check_bridge "$1")" -eq 1 ]; then
     return
   fi
   local bridge_name=get_bridge_name $1
