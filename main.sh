@@ -21,7 +21,7 @@ check_bridge() {
 
 
 create_bridge () {
-  if `check_bridge $1`; then
+  if `check_bridge $1`; then #ai fix this
     return
   fi
   local bridge_name=get_bridge_name $1
