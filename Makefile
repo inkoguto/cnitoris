@@ -1,5 +1,5 @@
-CURRENT_VERSION ?= $$(podman images "lab01:5000/cnitoris" --format '{{.Tag}}' | grep -E '^[0-9]+$$' | sort -rn | head -n 1)
-NEW_VERSION ?= $$(($${CURRENT_VERSION:-0} + 1))
+CURRENT_VERSION ?= $(shell podman images "lab01:5000/cnitoris" --format '{{.Tag}}' | grep -E '^[0-9]+$$' | sort -rn | head -n 1)
+NEW_VERSION ?= $(shell echo $$(( $(if $(CURRENT_VERSION),$(CURRENT_VERSION),0) + 1 )))
 
 build:
 	echo $(NEW_VERSION)
