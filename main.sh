@@ -24,7 +24,7 @@ create_bridge () {
   if [ "$(check_bridge "$1")" -eq 1 ]; then
     return
   fi
-  local bridge_name=get_bridge_name $1
+  local bridge_name=get_bridge_name $1 #ai popraw to
   ip link add $bridge_name type bridge || echo "bridge exists\n" >> /tmp/cnitoris.logs
   ip link set dev $bridge_name mtu $mtu
   ip link set dev $bridge_name up
