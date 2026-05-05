@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cnitoris-config
+  namespace: kube-system
+data:
+    10-cnitoris-conf: |
+      {
+        "cniVersion": "1.0.0",
+        "name": "cnitoris",
+        "type": "cnitoris",
+        "bridge": "cnitoris0",
+        "mtu": 1500,
+        "isGateway": true,
+        "ipMasq": true,
+        "ipam": {
+          "type": "host-local",
+          "subnet": "10.244.0.0/16",
+          "routes": [
+            { "dst": "0.0.0.0/0" }
+          ]
+        }        
+      }
