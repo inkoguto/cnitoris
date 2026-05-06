@@ -103,3 +103,12 @@ fi
 if [[ "$CNI_COMMAND" == "DEL" ]]; then
   delete_veth
 fi
+
+if [[ "CNI_COMMAND" == "VERSION" ]]; then
+cat << EOF >&3
+{
+  "cniVersion": "1.0.0",
+  "supportedVersions": ["1.0.0"]
+}
+EOF
+fi
