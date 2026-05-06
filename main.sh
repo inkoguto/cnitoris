@@ -1,8 +1,11 @@
 #!/usr/bin/env bash
 
+exec 3>&1
+exec > /tmp/cnitoris_output.log 2>&1
+
 cni_data=`cat /dev/stdin`
 
-which jq || exit 1
+which jq &>/dev/null || exit 1
 
 echo $CNI_NETNS >> /tmp/cnitoris_netns.log
 
@@ -62,12 +65,24 @@ create_veth () {
   "
 }
 
+delete_veth () {
+  host_veth_name="veth-${CNI_CONTAINERID:0:10}"
+  
+  nsenter --net=$CNI_NETNS -- bash -c "
+    ip link del dev $CNI_IFNAME
+  "
+  
+  if ip link show "$host_veth_name" >/dev/null 2>&1; then
+    ip link del "$host_veth_name"
+  fi
+}
+
 if [[ "$CNI_COMMAND" == "ADD" ]]; then
   create_bridge "$cni_data"
   create_veth "$cni_data"
-  cat << EOF
+cat << EOF >&3
 {
-  "cniVersion": "${CNI_VERSION}",
+  "cniVersion": "$(echo $cni_data | jq .cniVersion | tr -d "\"")",
   "interfaces": [
     {
       "name": "${CNI_IFNAME}",
@@ -85,3 +100,6 @@ if [[ "$CNI_COMMAND" == "ADD" ]]; then
 EOF
 fi
 
+if [[ "$CNI_COMMAND" == "DEL" ]]; then
+  delete_veth
+fi

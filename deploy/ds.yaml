@@ -25,7 +25,7 @@ spec:
           effect: NoExecute
       initContainers:
         - name: install-cni
-          image: lab01:5000/cnitoris:10
+          image: lab01:5000/cnitoris:13
           imagePullPolicy: IfNotPresent
           command: ["/bin/sh", "-c"]
           args:
